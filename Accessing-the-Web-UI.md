@@ -1,5 +1,5 @@
 # Accessing the Web UI
-The web UI can be accessed from a browser on the same local network as the container by opening `https://IPADDRESS:PORT` (for example: `https://192.168.0.90:8080`).
+The web UI can be accessed from a browser on the same local network as the container by opening `http(s)://IPADDRESS:PORT` (for example: `https://192.168.0.90:8080`).
 
 The default credentials to log in are:
 * Username: `admin`
