@@ -1,4 +1,3 @@
-## Environment Variables
 | Variable | Required | Function | Example | Default |
 |----------|----------|----------|----------|----------|
 |`QBT_LEGAL_NOTICE`| Yes | Required by qBittorrent, indicates that you accept their [legal notice](https://github.com/qbittorrent/qBittorrent/blob/56667e717b82c79433ecb8a5ff6cc2d7b315d773/src/app/main.cpp#L320-L323). |`QBT_LEGAL_NOTICE=confirm`||
