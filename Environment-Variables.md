@@ -36,7 +36,7 @@ This is a list of all environment variables supported by the container. Each ite
 
 ### `PUID`
   * Required
-  * This is the UID used to run the qBittorrent process and is applied to /config and /downloads inside the container.
+  * This is the UID used to run the qBittorrent process and is applied to /config and /downloads inside the container. You can get this value by running the following on your host machine (not inside the container) where username is the username to get the UID for: `id username'
   * Example value: `PUID=99`
   * Default value: n/a
 
@@ -44,7 +44,7 @@ This is a list of all environment variables supported by the container. Each ite
 
 ### `PGID`
   * Required
-  * This is the GID used to run the qBittorrent process and is applied to /config and /downloads inside the container.
+  * This is the GID used to run the qBittorrent process and is applied to /config and /downloads inside the container. You can get this value by running the following on your host machine (not inside the container) where username is the username to get the GID for: `id username'
   * Example value: `PGID=100`
   * Default value: n/a
 
