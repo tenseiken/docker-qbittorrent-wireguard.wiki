@@ -10,7 +10,7 @@ For the sake of your own security, make sure you change these values immediately
 The default credentials are set by the default config file included with this repo. If you have a config file in place already, these defaults do not apply and you would use whatever you have previously set your username and password to.
 
 # Using VueTorrent
-If you'd like to use the [VueTorrent](https://github.com/VueTorrent/VueTorrent) custom web UI, do the following in your web UI once it's up and running:
+If you'd like to use the [VueTorrent](https://github.com/VueTorrent/VueTorrent) alternate web UI, do the following in your web UI once it's up and running:
 
 - Click the "Settings" gear icon.
 - Click the "Web UI" tab.
