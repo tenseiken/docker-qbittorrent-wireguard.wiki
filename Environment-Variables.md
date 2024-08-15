@@ -124,6 +124,7 @@ This is a list of all environment variables supported by the container. Each ite
 
 ### `WEBUI_PASS`
   * Required if port forwarding is enabled
+    * NOTE: You can either pass this as an environment variable, or you can create a secret in your .yml file called webui_pass. See the template Docker-Compose.yml file for an example.
   * The password for authenticating to your web UI's API. This is the password you use to access your web UI, which defaults to `adminadmin`.
   * Example value: `WEBUI_PASS=adminadmin`
   * Default value: n/a
