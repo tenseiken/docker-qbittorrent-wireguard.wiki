@@ -12,7 +12,7 @@ This is a list of all environment variables supported by the container. Each ite
 
 ### `LAN_NETWORK`
   * Required (at least one)
-  * Comma delimited local Network's with CIDR notation
+  * Comma delimited list of local networks with CIDR notation
   * Example value: `LAN_NETWORK=192.168.0.0/24,10.10.0.0/24`
   * Default value: n/a
 
