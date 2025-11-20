@@ -1,0 +1,11 @@
+If you're using a Cloudflare Access (Zero-Trust) application to authenticate users before loading your qBittorrent web UI **AND** using Proton VPN's port forwarding functionality, you will need to set up two environment variables in your container to provide the client ID and client secret values used to assemble a header included with API calls to configure qBittorrent's listening port.
+
+**NOTE**: If you are using Proton VPN's port forwarding, but not Cloudflare Access, **OR** Cloudflare Access and not Proton VPN port forwarding, you do not need to set these environment variables. It's only for when you're using both at the same time.
+
+### Setting Up Your Service Credentials
+The first thing you have to do is set up your service credentials in Cloudflare's [dashboard](https://dash.cloudflare.com/login). After logging into the dashboard, you should be at the "Account Home" page. On the left, under "Protect & Connect", click "Zero Trust". You may be prompted to select your domain at that point--do so. After that, on the left, click the dropdown button beside "Access Controls", then "Service Credentials". Next, click "Add a Service Token". Fill out the fields and click "Generate Token". Once you do that, it will display your client ID header and your client secret header.
+
+### Setting Your Environment Variables
+Copy both headers temporarily into a text editor. Keep in mind that you will only ever get to see your secret once on Cloudflare's website. If you lose it, you'll have to rotate or regenerate. Using your Docker-Compose.yml or your `docker run` statement (whichever you're using), set two environment variables. Set `CF_ACCESS_CLIENT_ID` to the first line, but leave out the `CF-Access-Client-Id: ` part. Set `CF_ACCESS_CLIENT_SECRET`, but leave out the `CF-Access-Client-Secret: `.
+
+After you've done that, the container's Proton VPN port forward script will be able to bypass the interactive login normally required for Cloudflare Access and make API calls as normal.
