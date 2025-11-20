@@ -136,3 +136,19 @@ This is a list of all environment variables supported by the container. Each ite
   * Sets the time zone in the container so that log date/time will match your local date/time.
   * Example value: `TZ=America/New_York`
   * Default value: n/a
+
+***
+
+### `CF_ACCESS_CLIENT_ID`
+  * Not required, unless you have your web UI behind a Cloudflare Access (Zero Trust) application.
+  * Use this environment variable to provide your Cloudflare Access client ID.
+  * Example value: `1823b39232646002b35cd3ab31adda3c.access`
+  * Default value: n/a
+
+***
+
+### `CF_ACCESS_CLIENT_SECRET`
+  * Not required, unless you have your web UI behind a Cloudflare Access (Zero Trust) application.
+  * Use this environment variable to provide your Cloudflare Access client secret.
+  * Example value: `1e2b320eb1cba62510c174192516f637d0d2ad35b6f8e2cda20a3f4e7b824b33`
+  * Default value: n/a
