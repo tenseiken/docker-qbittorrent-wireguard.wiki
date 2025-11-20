@@ -5,5 +5,6 @@ Welcome to the docker-qbittorrent-wireguard wiki! You can find all of the docume
 3. [Ports](https://github.com/tenseiken/docker-qbittorrent-wireguard/wiki/Ports)
 4. [Wireguard](https://github.com/tenseiken/docker-qbittorrent-wireguard/wiki/Wireguard)
 5. [Proton VPN Port Forwarding with Wireguard](https://github.com/tenseiken/docker-qbittorrent-wireguard/wiki/Proton-VPN-Port-Forwarding-with-Wireguard)
-6. [Running the Container](https://github.com/tenseiken/docker-qbittorrent-wireguard/wiki/Running-the-Container)
-7. [Accessing the Web UI](https://github.com/tenseiken/docker-qbittorrent-wireguard/wiki/Accessing-the-Web-UI)
+6. [Configuring Cloudflare Access (Zero‐Trust)](https://github.com/tenseiken/docker-qbittorrent-wireguard/wiki/Configuring-Cloudflare-Access-(Zero%E2%80%90Trust))
+7. [Running the Container](https://github.com/tenseiken/docker-qbittorrent-wireguard/wiki/Running-the-Container)
+8. [Accessing the Web UI](https://github.com/tenseiken/docker-qbittorrent-wireguard/wiki/Accessing-the-Web-UI)
