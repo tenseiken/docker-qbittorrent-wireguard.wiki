@@ -27,7 +27,7 @@ This is a list of all environment variables supported by the container. Each ite
 ***
 
 ### `NAME_SERVERS`
-  * Not required
+  * **DEPRECATED** -- Going forward, add this info in the same format to your wg0.conf file's "DNS" line. This is no longer managed by the container separately from Wireguard.
   * Comma-delimited name servers
   * Example value: `NAME_SERVERS=1.1.1.1,1.0.0.1`
   * Default value: `1.1.1.1,1.0.0.1`
