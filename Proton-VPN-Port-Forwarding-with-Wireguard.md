@@ -4,6 +4,6 @@ If you use Proton VPN as your VPN provider, they offer a feature called port for
 - Set the `ENABLEPROTONVPNPORTFWD` environment variable in your container to 1.
 - Set the `WEBUI_URL` environment variable in your container to the URL you use to access your qBittorrent web UI. This can be the local IP (ex: `http://192.168.1.17:8080`) or a public URL if you have one (ex: `https://qbittorrent.mydomain.com`). As long as the container can reach this URL over its network, it's fine.
 - Set the `WEBUI_USER` environment variable in your container to the username you use to authenticate with your qBittorrent web UI.
-- Set the `WEBUI_PASS` environment variable in your container to the password you use to authenticate with your qBittorrent web UI.
+- Set the `WEBUI_PASS` environment variable in your container to the password you use to authenticate with your qBittorrent web UI (or use a secret to do the same).
 
 With all of that set up, port forwarding will be automatically established for you, and the listen port in qBittorrent will be set automatically. You can confirm that you are connectable by inputting your exit IP (run `curl ip.me` from inside the container) and the listen port from qBittorrent into [this website](https://www.yougetsignal.com/tools/open-ports/) and running the check.
