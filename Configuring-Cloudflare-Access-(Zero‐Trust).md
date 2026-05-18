@@ -6,6 +6,13 @@ If you're using a Cloudflare Access (Zero-Trust) application to authenticate use
 The first thing you have to do is set up your service credentials in Cloudflare's [dashboard](https://dash.cloudflare.com/login). After logging into the dashboard, you should be at the "Account Home" page. On the left, under "Protect & Connect", click "Zero Trust". You may be prompted to select your domain at that point--do so. After that, on the left, click the dropdown button beside "Access Controls", then "Service Credentials". Next, click "Add a Service Token". Fill out the fields and click "Generate Token". Once you do that, it will display your client ID header and your client secret header.
 
 ### Setting Your Environment Variables
-Copy both headers temporarily into a text editor. Keep in mind that you will only ever get to see your secret once on Cloudflare's website. If you lose it, you'll have to rotate or regenerate. Using your Docker-Compose.yml or your `docker run` statement (whichever you're using), set two environment variables. Set `CF_ACCESS_CLIENT_ID` to the first line, but leave out the `CF-Access-Client-Id: ` part. Set `CF_ACCESS_CLIENT_SECRET`, but leave out the `CF-Access-Client-Secret: `.
+Copy both headers temporarily into a text editor. Keep in mind that you will only ever get to see your secret once on Cloudflare's website. If you lose it, you'll have to rotate or create a new token. Using your Docker-Compose.yml or your `docker run` statement (whichever you're using), set two environment variables. Set `CF_ACCESS_CLIENT_ID` to the first line, but leave out the `CF-Access-Client-Id: ` part. Set `CF_ACCESS_CLIENT_SECRET`, but leave out the `CF-Access-Client-Secret: `.
 
-After you've done that, the container's Proton VPN port forward script will be able to bypass the interactive login normally required for Cloudflare Access and make API calls as normal.
+### Setting Up Your Application Policy
+Also within Cloudflare's dahsboard, you need to set a specific policy up to work with the service authentication. While still in the "Zero Trust" section for your domain, under the "Access Controls" dropdown, click "Policies". Click the blue "Add a Policy" button. 
+
+In the new form, on the right side of the page give your policy a name (doesn't matter, just for your sake), then click the "Action" dropdown and select "Service Auth", then pick a policy session duration (same as application session duration is fine).
+
+On the left side of the page, click the "Selector is..." dropdown and choose "Service Token" and then below, pick the token you just generated in the previous section.
+
+With all of that done, scroll to the bottom and click "Save policy". After you've done all of that, the container's Proton VPN port forward script will be able to bypass the interactive login normally required for Cloudflare Access and make API calls as normal.
