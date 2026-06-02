@@ -3,7 +3,10 @@ If you use Proton VPN as your VPN provider, they offer a feature called port for
 - Use your Proton VPN account to acquire a Wireguard config file for one of their port-forwarding-enabled servers. These are paid servers--the free ones do not support it. Save this config file as wg0.conf in the Wireguard config directory just like you would any other Wireguard config file.
 - Set the `ENABLEPROTONVPNPORTFWD` environment variable in your container to 1.
 - Set the `WEBUI_URL` environment variable in your container to the URL you use to access your qBittorrent web UI. This can be the local IP (ex: `http://192.168.1.17:8080`) or a public URL if you have one (ex: `https://qbittorrent.mydomain.com`). As long as the container can reach this URL over its network, it's fine.
-- Set the `WEBUI_USER` environment variable in your container to the username you use to authenticate with your qBittorrent web UI.
-- Set the `WEBUI_PASS` environment variable in your container to the password you use to authenticate with your qBittorrent web UI (or use a secret to do the same).
+- Set the `WEBUI_APIKEY` environment variable in your container to the API key you have established in the qBittorrent web UI. This is found in the "Web UI" tab. First click "Regenerate", then copy the new key and assign it to this environment variable.
+  - Alternatively, use a Docker secret, also called `WEBUI_APIKEY`, to more securely store your API key.
+  - You cannot use your username or password for this functionality anymore!
+
+With all of that set up, port forwarding will be automatically established for you, and the listen port in qBittorrent will be set automatically. You can confirm that you are connectable by inputting your exit IP (run `curl ip.me` from inside the container) and the listen port from qBittorrent into [this website](https://www.yougetsignal.com/tools/open-ports/) and running the check.
 
 With all of that set up, port forwarding will be automatically established for you, and the listen port in qBittorrent will be set automatically. You can confirm that you are connectable by inputting your exit IP (run `curl ip.me` from inside the container) and the listen port from qBittorrent into [this website](https://www.yougetsignal.com/tools/open-ports/) and running the check.
