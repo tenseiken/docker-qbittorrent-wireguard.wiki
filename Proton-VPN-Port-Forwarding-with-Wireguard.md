@@ -8,5 +8,3 @@ If you use Proton VPN as your VPN provider, they offer a feature called port for
   - You cannot use your username or password for this functionality anymore!
 
 With all of that set up, port forwarding will be automatically established for you, and the listen port in qBittorrent will be set automatically. You can confirm that you are connectable by inputting your exit IP (run `curl ip.me` from inside the container) and the listen port from qBittorrent into [this website](https://www.yougetsignal.com/tools/open-ports/) and running the check.
-
-With all of that set up, port forwarding will be automatically established for you, and the listen port in qBittorrent will be set automatically. You can confirm that you are connectable by inputting your exit IP (run `curl ip.me` from inside the container) and the listen port from qBittorrent into [this website](https://www.yougetsignal.com/tools/open-ports/) and running the check.
