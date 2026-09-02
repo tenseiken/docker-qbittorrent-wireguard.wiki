@@ -113,8 +113,16 @@ This is a list of all environment variables supported by the container. Each ite
   * Default value: n/a
 
 ***
+### `WEBUI_APIKEY`
+  * Required if port forwarding is enabled
+  * The API key for authenticating to your web UI's API. Generated from your qBittorrent web UI by going to settings, then the "Web UI" tab.
+    * NOTE: You can use a secret with the same name for a better security posture. See [here](https://github.com/tenseiken/docker-qbittorrent-wireguard/blob/b9930dc5e48afdd728ec11b22cfbcc8568892ce4/Docker-Compose_proton_cloudflare.yml) for an example that uses the `WEBUI_APIKEY` secret.
+  * Example value: `WEBUI_APIKEY=qbt_MKZ7Yz6as0TLW3VaRRedMGXNXvmO`
+  * Default value: n/a
+***
 
 ### `WEBUI_USER`
+  * **DEPRECATED** -- Going forward, only use the `WEBUI_APIKEY` variable/secret.
   * Required if port forwarding is enabled
   * The user name for authenticating to your web UI's API. This is the username you use to access your web UI, which defaults to `admin`.
   * Example value: `WEBUI_USER=admin`
@@ -123,6 +131,7 @@ This is a list of all environment variables supported by the container. Each ite
 ***
 
 ### `WEBUI_PASS`
+  * **DEPRECATED** -- Going forward, only use the `WEBUI_APIKEY` variable/secret.
   * Required if port forwarding is enabled
     * NOTE: You can either pass this as an environment variable, or you can create a secret in your .yml file called webui_pass. See the template Docker-Compose.yml file for an example.
   * The password for authenticating to your web UI's API. This is the password you use to access your web UI, which defaults to `adminadmin`.
@@ -140,8 +149,9 @@ This is a list of all environment variables supported by the container. Each ite
 ***
 
 ### `CF_ACCESS_CLIENT_ID`
-  * Not required, unless you have your web UI behind a Cloudflare Access (Zero Trust) application AND you are using the Proton VPN port forwarding functionality.
+  * Not required, unless you have your web UI behind a Cloudflare Access (Zero Trust) application **AND** you are using the Proton VPN port forwarding functionality.
   * Use this environment variable to provide your Cloudflare Access client ID.
+    * NOTE: You can use a secret with the same name for a better security posture. See [here](https://github.com/tenseiken/docker-qbittorrent-wireguard/blob/b9930dc5e48afdd728ec11b22cfbcc8568892ce4/Docker-Compose_proton_cloudflare.yml) for an example that uses the `CF_ACCESS_CLIENT_ID` secret.
   * Example value: `1823b39232646002b35cd3ab31adda3c.access`
   * Default value: n/a
 
@@ -150,5 +160,6 @@ This is a list of all environment variables supported by the container. Each ite
 ### `CF_ACCESS_CLIENT_SECRET`
   * Not required, unless you have your web UI behind a Cloudflare Access (Zero Trust) application AND you are using the Proton VPN port forwarding functionality.
   * Use this environment variable to provide your Cloudflare Access client secret.
+    * NOTE: You can use a secret with the same name for a better security posture. See [here](https://github.com/tenseiken/docker-qbittorrent-wireguard/blob/b9930dc5e48afdd728ec11b22cfbcc8568892ce4/Docker-Compose_proton_cloudflare.yml) for an example that uses the `CF_ACCESS_CLIENT_SECRET` secret.
   * Example value: `1e2b320eb1cba62510c174192516f637d0d2ad35b6f8e2cda20a3f4e7b824b33`
   * Default value: n/a
